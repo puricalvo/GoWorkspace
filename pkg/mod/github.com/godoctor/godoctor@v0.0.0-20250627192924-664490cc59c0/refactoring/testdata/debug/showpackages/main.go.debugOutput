@@ -1,0 +1,6 @@
+Working directory is .
+
+Packages/files loaded:
+	package  ("pkg")
+	package main ("command-line-arguments")
+		./testdata/debug/showpackages/main.go

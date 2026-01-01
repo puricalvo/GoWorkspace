@@ -1,0 +1,9 @@
+CLAUDE.md
+.DS_Store
+._*
+tags
+*.test
+*.swp
+*.out
+*~
+zz_*

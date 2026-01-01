@@ -1,0 +1,55 @@
+{{define "editarpaginatiporol"}}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    {{template "estilos"}}
+</head>
+
+<body>
+    {{template "menu"}}
+
+    <input type="hidden" id="txtidtiporol" value="{{.Idtiporol}}" />
+
+    <div class="container">
+        <div class="mb-3">
+            <label for="txtidtiporol" class="form-label">Id Tipo Rol</label>
+            <input type="text" class="form-control" id="txtidtiporolformulario" readonly>
+        </div>
+        <div class="mb-3">
+            <label for="txtnombretiporol" class="form-label">Nombre Tipo Rol</label>
+            <input type="text" class="form-control" id="txtnombretiporol">
+        </div>
+        <div class="mb-3">
+            <label for="txtdescripcion" class="form-label">Descrpción</label>
+            <textarea class="form-control" id="txtdescripcion" rows="3"></textarea>
+        </div>
+
+        <div id="divErrores">
+
+        </div>
+
+
+        <div id="divTabla">
+
+        </div>
+
+
+        <div class="mt-3 mb-3">
+            <button type="button" onclick="mostrarAlerta()" class="btn btn-outline-success">
+                Aceptar
+            </button>
+            <a href="/paginatiporol" class="btn btn-outline-danger">Regresar</a>
+
+        </div>
+    </div>
+    {{template "scripts"}}
+    <script src="../../static/js/editarpaginatiporol.js"></script>
+</body>
+
+</html>
+{{end}}

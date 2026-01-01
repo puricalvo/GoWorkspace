@@ -1,0 +1,55 @@
+{{define "editarcategoria"}}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    {{template "estilos"}}
+
+</head>
+
+<body>
+    {{template "menu"}}
+
+    <form class="container" method="POST" id="frmEnviar" action="/categoria/nueva">
+        <h3>Editar Categoria</h3>
+
+        <div class="mb-3">
+            <label for="txtidcategoria" class="form-label">Id Categoria</label>
+            <input type="text" class="form-control" id="txtidcategoria" name="idcategoria" readonly
+                value="{{.IdCategoria}}" placeholder="Id Categoría">
+        </div>
+        <div class="mb-3">
+            <label for="txtnombre" class="form-label">Nombre Categoria</label>
+            <input type="text" class="form-control" id="txtnombre" name="nombre" value="{{.Nombre}}"
+                placeholder="Nombre Categoría">
+        </div>
+        <div class="mb-3">
+            <label for="txtdescripcion" class="form-label">Descrpción Categoría</label>
+            <textarea class="form-control" name="descripcion" id="txtdescripcion" rows="3">{{.Descripcion}}</textarea>
+        </div>
+
+        <div>
+            <button type="button" onclick="mostrarAlerta()" class="btn btn-outline-success">
+                Aceptar
+            </button>
+            <a href="/categoria" class="btn btn-outline-danger">Regresar</a>
+
+        </div>
+        <div id="divErrores"></div>
+
+        {{if .ExisteError}}
+        <div class="alert alert-danger">
+            {{.MensajeError}}
+        </div>
+        {{end}}
+    </form>
+
+    {{template "scripts"}}
+    <script src="../../static/js/editarcategoria.js"></script>
+</body>
+
+</html>
+{{end}}

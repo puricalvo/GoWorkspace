@@ -1,0 +1,67 @@
+{{define "pagina"}}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    {{template "estilos"}}
+
+</head>
+
+<body>
+    {{template "menu"}}
+
+    <div class="container">
+        <label id="lblestado"></label>
+        <fieldset>
+            <legend>Datos Pagína</legend>
+            <div>
+                <div class="mb-3">
+                    <label for="txtidpagina" class="form-label">Id Pagína<span style="color: red;">*</span></label>
+                    <input type="text" class="form-control obligatorio" id="txtidpagina" readonly
+                        placeholder="Id Pagína">
+                </div>
+                <div class="mb-3">
+                    <label for="txtmensaje" class="form-label">Mensaje<span style="color: red;">*</span></label>
+                    <input type="text" class="form-control obligatorio" id="txtmensaje" placeholder="Mensaje">
+                </div>
+                <div class="mb-3">
+                    <label for="txtruta" class="form-label">Ruta<span style="color: red;">*</span></label>
+                    <input type="text" class="form-control obligatorio" id="txtruta" placeholder="Ruta">
+                </div>
+
+
+                <div>
+                    <button type="button" onclick="guardarDatosPagina()" class="btn btn-outline-success">
+                        Aceptar
+                    </button>
+
+                    <button type="button" onclick="limpiar()" class="btn btn-outline-primary">
+                        Limpiar
+                    </button>
+
+
+                </div>
+
+                <div id="divErrores"></div>
+
+
+            </div>
+        </fieldset>
+    </div>
+
+    <div class="container" id="divTabla">
+
+    </div>
+
+
+    {{template "scripts"}}
+    <script src="../../static/js/pagina.js"></script>
+
+</body>
+
+</html>
+{{end}}

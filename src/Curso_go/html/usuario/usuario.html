@@ -1,0 +1,133 @@
+{{define "usuario"}}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    {{template "estilos"}}
+</head>
+
+<body>
+    {{template "menu"}}
+    <div class="container mb-3">
+        <h3>Usuario</h3>
+        <!-- Button trigger modal -->
+        <button type="button" class="btn btn-primary" onclick="AbrirModal(0);MostrarOpcion()" data-bs-toggle="modal"
+            data-bs-target="#staticBackdrop">
+            Nuevo
+        </button>
+        <label id="lblestado"></label>
+    </div>
+    <div class="input-group mb-3 container">
+        <span class="input-group-text" id="basic-addon3">Nombre Usuario</span>
+        <input type="text" class="form-control" id="txtnombrebuscar" onkeyup="FiltrarPais()"
+            aria-describedby="basic-addon3">
+    </div>
+    <div class="container" id="divTabla">
+
+    </div>
+
+    <!-- Este es nuestro popup -->
+    <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="lbltitulo"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="txtidusuario" class="form-label">Id Usuario</label>
+                        <input type="text" class="form-control" id="txtidusuario" readonly>
+                    </div>
+                    <div class="mb-3">
+                        <label for="txtnombreusuario" class="form-label">Nombre Usuario<span
+                                style="color: red;">*</span></label>
+                        <input type="text" class="form-control obligatorio" id="txtnombreusuario"
+                            placeholder="Imgrese Nombre Usuario">
+                    </div>
+                    <div class="mb-3" id="divContra">
+                        <label for="txtcontra" class="form-label">Contraseña<span style="color: red;">*</span></label>
+                        <input type="password" class="form-control obligatorio" id="txtcontra"
+                            placeholder="Imgrese Contraseña">
+                    </div>
+                    <div class="mb-3" id="divPersona">
+                        <label for="txtdireccion" class="form-label">Seleccione una Persona<span
+                                style="color: red;">*</span></label>
+                        <div class="input-group mb-3">
+                            <input type="hidden" class="form-control obligatorio" placeholder="Buscar una Persona"
+                                id="txtidpersona" aria-label="Recipient's username" aria-describedby="button-addon2">
+                            <input type="text" class="form-control" placeholder="Buscar una Persona" readonly
+                                id="txtnombrepersona" aria-label="Recipient's username"
+                                aria-describedby="button-addon2">
+                            <button class="btn btn-outline-success" data-bs-toggle="modal"
+                                data-bs-target="#staticBackdropSubPopup" onclick="AbrirSubPopup('Persona')"
+                                type="button" id="button-addon2">Buscar</button>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="txtnombrerol" class="form-label">Seleccione Tipo Rol<span
+                                style="color: red;">*</span></label>
+                        <div class="input-group mb-3">
+                            <input type="hidden" class="form-control obligatorio" placeholder="Buscar Tipo Rol"
+                                id="txtidrol" aria-label="Recipient's username" aria-describedby="button-addon2">
+                            <input type="text" class="form-control" placeholder="Buscar Tipo Rol" id="txtnombrerol"
+                                readonly aria-label="Recipient's username" aria-describedby="button-addon2">
+                            <button class="btn btn-outline-success" data-bs-toggle="modal"
+                                data-bs-target="#staticBackdropSubPopup" onclick="AbrirSubPopup('TipoRol')"
+                                type="button" id="button-addon2">Buscar</button>
+                        </div>
+                    </div>
+
+
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" onclick="Guardar()" class="btn btn-success">Aceptar</button>
+                    <button type="button" id="btncerrar" class="btn btn-danger"
+                        data-bs-dismiss="modal">Cancelar</button>
+                </div>
+                <div id="divErrores">
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Este es nuestro subpopup -->
+
+    <div class="modal fade" id="staticBackdropSubPopup" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
+
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="lbltituloSubPopup"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="divTablaSubPopup">
+
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" onclick="Guardar()" class="btn btn-success">Aceptar</button>
+                    <button type="button" id="btncerrarSubPopup" class="btn btn-danger"
+                        data-bs-dismiss="modal">Cancelar</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    {{template "scripts"}}
+    <script src="../../static/js/usuario.js"></script>
+</body>
+
+</html>
+{{end}}

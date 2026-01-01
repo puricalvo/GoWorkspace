@@ -1,0 +1,75 @@
+{{define "crearproducto"}}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    {{template "estilos"}}
+</head>
+
+<body>
+    {{template "menu"}}
+    <form method="POST" action="/producto/guardar" id="frmEnviar" class="container">
+        <h3>Crear Producto</h3>
+
+
+        <div class="mb-3">
+            <label for="txtnombre" class="form-label">Nombre Producto<span style="color: red;">*</span></label>
+            <input type="text" class="form-control obligatorio" id="txtnombre" name="nombre" value="{{.Nombreproducto}}"
+                placeholder="Ingrese nombre">
+        </div>
+        <div class="mb-3">
+            <label for="txtdescripcion" class="form-label">Ingrese Descripción<span style="color: red;">*</span></label>
+            <textarea class="form-control obligatorio" id="txtdescripcion" name="descripcion"
+                rows="3">{{.Descripcion}}</textarea>
+        </div>
+        <div class="mb-3">
+            <label for="txtprecio" class="form-label">Precio<span style="color: red;">*</span></label>
+            <input type="text" class="form-control obligatorio" id="txtprecio" name="precio" value="{{.Precio}}"
+                placeholder="Ingrese precio">
+        </div>
+        <div class="mb-3">
+            <label for="txtstock" class="form-label">Stock<span style="color: red;">*</span></label>
+            <input type="text" class="form-control obligatorio" id="txtstock" name="stock" value="{{.Stock}}"
+                placeholder="Ingrese stock">
+        </div>
+        <div class="mb-3">
+            <label for="cboCategoria" class="form-label">Seleccione una categoria<span
+                    style="color: red;">*</span></label>
+
+            <select class="form-select obligatorio" aria-label="Seleccione Categoria" id="cboCategoria" name="categoria"
+                data-idcategoria="{{.IdCategoria}}">
+                <option value="" selected>--Seleccione--</option>
+                {{range .ListaCategoria}}
+                <option value="{{.IdCategoria}}">{{.Nombre}}</option>
+                {{end}}
+            </select>
+        </div>
+
+        <div>
+            <button type="button" onclick="mostrarAlerta()" class="btn btn-outline-success">
+                Aceptar
+            </button>
+            <a href="/producto" class="btn btn-outline-danger">Regresar</a>
+
+        </div>
+
+        <div id="divErrores"></div>
+    </form>
+
+    {{range .Errores}}
+    <div class="alert alert-danger">
+        {{.}}
+    </div>
+    {{end}}
+
+    {{template "scripts"}}
+    <script src="../../static/js/crearproducto.js" type="text/javascript"></script>
+
+</body>
+
+</html>
+{{end}}

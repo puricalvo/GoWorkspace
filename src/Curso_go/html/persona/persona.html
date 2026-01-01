@@ -1,0 +1,104 @@
+{{ define "persona" }}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    {{template "estilos"}}
+</head>
+
+<body>
+
+    {{template "menu"}}
+
+    <!-- Button trigger modal -->
+    <div class="container mb-3">
+        <h3>Personas</h3>
+        <button type="button" class="btn btn-primary" onclick="AbrirModal(0)" data-bs-toggle="modal"
+            data-bs-target="#staticBackdrop">
+            Nuevo
+        </button>
+        <label id="lblestado"></label>
+    </div>
+
+    <div class="input-group mb-3 container">
+        <span class="input-group-text" id="basic-addon3">Nombre Completo</span>
+        <input type="text" class="form-control" id="txtnombrebuscar" onkeyup="FiltrarNombreCompleto()"
+            aria-describedby="basic-addon3">
+    </div>
+
+
+    <div id="divTabla" class="container">
+
+    </div>
+
+    <!-- Modal -->
+    <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="lbltitulo"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="txtidpais" class="form-label">Id Persona</label>
+                        <input type="text" class="form-control" id="txtidpersona" readonly>
+                    </div>
+                    <div class="mb-3">
+                        <label for="txtnombre" class="form-label">Nombre Persona<span
+                                style="color: red;">*</span></label>
+                        <input type="text" class="form-control obligatorio" id="txtnombre"
+                            placeholder="Ingrese Nombre persona">
+                    </div>
+                    <div class="mb-3">
+                        <label for="txtapellidopaterno" class="form-label">Apellido Paterno<span
+                                style="color: red;">*</span></label>
+                        <input type="text" class="form-control obligatorio" id="txtapellidopaterno"
+                            placeholder="Imgrese Apellido Paterno">
+                    </div>
+                    <div class="mb-3">
+                        <label for="txtapellidomaterno" class="form-label">Apellido Materno<span
+                                style="color: red;">*</span></label>
+                        <input type="text" class="form-control obligatorio" id="txtapellidomaterno"
+                            placeholder="Imgrese Apellido Materno">
+                    </div>
+                    <div class="mb-3">
+                        <label for="cbotipopersona" class="form-label">Seleccione Tipo Persona<span
+                                style="color: red;">*</span></label>
+                        <select id="cboTipoPersona" class="form-select form-select-sm form-control obligatorio"
+                            aria-label=".form-select-sm example">
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="txtfechanacimiento" class="form-label">Fecha Nacimiento<span
+                                style="color: red;">*</span></label>
+                        <input type="text" class="form-control obligatorio" id="txtfechanacimiento"
+                            placeholder="Imgrese Fecha Nacimiento">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" onclick="Guardar()" class="btn btn-success">Aceptar</button>
+                    <button type="button" id="btncerrar" class="btn btn-danger"
+                        data-bs-dismiss="modal">Cancelar</button>
+                </div>
+                <div id="divErrores">
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    {{template "scripts"}}
+    <script src="../../static/js/persona.js"></script>
+</body>
+
+</html>
+
+{{end}}

@@ -1,0 +1,79 @@
+{{define "editarproducto"}}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    {{template "estilos"}}
+</head>
+
+<body>
+    {{template "menu"}}
+    <form method="POST" action="/producto/guardar" id="frmEnviar" class="container">
+        <h3>Editar Producto</h3>
+
+        <div class="mb-3">
+            <label for="txtidproducto" class="form-label">Id Producto</label>
+            <input type="text" class="form-control" id="txtidproducto" name="idproducto" readonly
+                value="{{.Idproducto}}" placeholder="Ingrese id producto">
+        </div>
+
+
+        <div class="mb-3">
+            <label for="txtnombre" class="form-label">Nombre Producto</label>
+            <input type="text" class="form-control" id="txtnombre" name="nombre" value="{{.Nombreproducto}}"
+                placeholder="Ingrese nombre">
+        </div>
+        <div class="mb-3">
+            <label for="txtdescripcion" class="form-label">Ingrese Descripción</label>
+            <textarea class="form-control" id="txtdescripcion" name="descripcion" rows="3">{{.Descripcion}}</textarea>
+        </div>
+        <div class="mb-3">
+            <label for="txtprecio" class="form-label">Precio</label>
+            <input type="text" class="form-control" id="txtprecio" name="precio" value="{{.Precio}}"
+                placeholder="Ingrese precio">
+        </div>
+        <div class="mb-3">
+            <label for="txtstock" class="form-label">Stock</label>
+            <input type="text" class="form-control" id="txtstock" name="stock" value="{{.Stock}}"
+                placeholder="Ingrese stock">
+        </div>
+        <div class="mb-3">
+            <label for="cboCategoria" class="form-label">Seleccione una categoria</label>
+
+            <select data-idcategoria="{{.IdCategoria}}" class="form-select" aria-label="Seleccione Categoria"
+                id="cboCategoria" name="categoria">
+
+                <option value="" selected>--Seleccione--</option>
+                {{range .ListaCategoria}}
+                <option value="{{.IdCategoria}}">{{.Nombre}}</option>
+                {{end}}
+            </select>
+        </div>
+
+        <div>
+            <button type="button" onclick="mostrarAlerta()" class="btn btn-outline-success">
+                Aceptar
+            </button>
+            <a href="/producto" class="btn btn-outline-danger">Regresar</a>
+
+        </div>
+
+        <div id="divErrores"></div>
+    </form>
+
+    {{range .Errores}}
+    <div class="alert alert-danger">
+        {{.}}
+    </div>
+    {{end}}
+
+    {{template "scripts"}}
+    <script type="text/javascript" src="../../static/js/editarproducto.js"></script>
+</body>
+
+</html>
+{{end}}
